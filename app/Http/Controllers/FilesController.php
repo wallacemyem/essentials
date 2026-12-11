@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Docs;
 use App\Carbon;
@@ -86,7 +87,7 @@ class FilesController extends Controller
       }
       $update->attachable_type = $fileExtension;
       $update->user_id = auth()->user()->id;
-      $update->slug = str_slug($request->name);
+      $update->slug = Str::slug($request->name);
       $update->save();
       //auth()->user()->update(['name' => $request->get('name')]);
         //return $request->get('email');

@@ -62,7 +62,7 @@
                 @endif
                 <div role="tabpanel" class="tab-pane active" id="xcdet"
                   aria-labelledby="account-pill-general" aria-expanded="true">
-                  {!! Form::open(['action'=> 'AccountController@update' , 'method'=> 'POST' , 'enctype' => 'multipart/form-data']) !!}
+                  <form method="POST" action="{{ action('AccountController@update') }}" accept-charset="UTF-8" enctype="multipart/form-data">
                   @csrf
                   <div class="media">
                     <a href="javascript: void(0);">
@@ -71,7 +71,7 @@
                     </a>
                     <div class="media-body mt-75">
                       <div class="col-12 px-0 d-flex flex-sm-row flex-column justify-content-start">
-                        {{Form::file('profile_image', ['class' => 'btn btn-sm btn-primary ml-50 mb-50 mb-sm-0 cursor-pointer'])}}
+                        <input class="btn btn-sm btn-primary ml-50 mb-50 mb-sm-0 cursor-pointer" name="profile_image" type="file">
                         <input type="file" id="profile_image" hidden>
                         <button class="btn btn-sm btn-outline-warning ml-50">Reset</button>
                       </div>
@@ -87,7 +87,7 @@
                         <div class="form-group">
                           <div class="controls">
                             <label for="account-username">Username</label>
-                            {{Form::text('username' , auth()->user()->username , ['class' => 'form-control' , 'placeholder' => 'Username'])}}
+                            <input class="form-control" placeholder="Username" name="username" type="text" value="{{ old('username', auth()->user()->username) }}">
                           </div>
                         </div>
                       </div>
@@ -95,7 +95,7 @@
                         <div class="form-group">
                           <div class="controls">
                             <label for="account-username">Email</label>
-                            {{Form::text('email' , auth()->user()->email , ['class' => 'form-control' , 'placeholder' => 'Email'])}}
+                            <input class="form-control" placeholder="Email" name="email" type="text" value="{{ old('email', auth()->user()->email) }}">
                           </div>
                         </div>
                       </div>
@@ -103,7 +103,7 @@
                         <div class="form-group">
                           <div class="controls">
                             <label for="account-name">Name</label>
-                            {{Form::text('name' , auth()->user()->name , ['class' => 'form-control' , 'placeholder' => 'Name'])}}
+                            <input class="form-control" placeholder="Name" name="name" type="text" value="{{ old('name', auth()->user()->name) }}">
                           </div>
                         </div>
                       </div>
@@ -114,11 +114,11 @@
                         <button type="reset" class="btn btn-outline-warning">Cancel</button>
                       </div>
                     </div>
-                  {!! Form::close() !!}
+                  </form>
                 </div>
                 <div class="tab-pane fade " id="opksew" role="tabpanel"
                   aria-labelledby="account-pill-password" aria-expanded="false">
-                  {!! Form::open(['action'=> 'AccountController@password' , 'method'=> 'POST' , 'enctype' => 'multipart/form-data']) !!}
+                  <form method="POST" action="{{ action('AccountController@password') }}" accept-charset="UTF-8" enctype="multipart/form-data">
                   @csrf
                     <div class="row">
                       <div class="col-12">
@@ -159,7 +159,7 @@
                         <button type="reset" class="btn btn-outline-warning">Cancel</button>
                       </div>
                     </div>
-                  {!! Form::close() !!}
+                  </form>
                 </div>
 
                 <div class="tab-pane fade" id="ndkosjk" role="tabpanel"

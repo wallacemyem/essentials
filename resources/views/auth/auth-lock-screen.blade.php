@@ -23,7 +23,7 @@
                       </div>
                       <div class="card-content">
                           <div class="card-body pt-1">
-                            {!! Form::open(['action'=> 'LockScreenController@unlock' , 'method'=> 'POST' , 'enctype' => 'multipart/form-data']) !!}
+                            <form method="POST" action="{{ action('LockScreenController@unlock') }}" accept-charset="UTF-8" enctype="multipart/form-data">
                             @csrf
                                   <fieldset class="form-label-group position-relative has-icon-left">
                                       <input type="text" class="form-control" value= "{{auth()->user()->username}}" iid="disabledInput" disabled placeholder="Username" required>
@@ -42,7 +42,7 @@
                                   </fieldset>
                                   <a href="login">Are you not {{auth()->user()->name}} ?</a>
                                   <button type="submit" class="btn btn-primary float-right">Unlock</button>
-                              {!! Form::close() !!}
+                              </form>
                           </div>
                       </div>
                   </div>
