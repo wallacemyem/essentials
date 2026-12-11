@@ -69,7 +69,7 @@
   <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-sm" role="document">
     <div class="modal-content">
       <section class="todo-form">
-        {!! Form::open(['action'=> 'AccountController@update' , 'method'=> 'POST' , 'enctype' => 'multipart/form-data']) !!}
+        <form method="POST" action="{{ action('AccountController@update') }}" accept-charset="UTF-8" enctype="multipart/form-data">
         @csrf
           <div class="modal-header">
             <h5 class="modal-title" id="editTodoTask">Edit Task</h5>
@@ -150,7 +150,7 @@
                 <span class="d-none d-lg-block">Cancel</span></button>
             </fieldset>
           </div>
-        {!! Form::close() !!}
+        </form>
       </section>
     </div>
   </div>

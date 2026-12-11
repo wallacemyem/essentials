@@ -101,7 +101,7 @@
     <div class="add-new-data-sidebar">
       <div class="overlay-bg"></div>
       <div class="add-new-data">
-        {!! Form::open(['action'=> 'FilesController@savedoc' , 'method'=> 'POST' , 'enctype' => 'multipart/form-data']) !!}
+        <form method="POST" action="{{ action('FilesController@savedoc') }}" accept-charset="UTF-8" enctype="multipart/form-data">
         @csrf
           <div class="div mt-2 px-2 d-flex new-data-title justify-content-between">
             <div>
@@ -126,7 +126,7 @@
                   </select>
                 </div>
                 <div class="col-sm-12 data-field-col data-list-upload">
-                {{Form::file('img', ['class' => 'btn btn-sm btn-primary ml-50 mb-50 mb-sm-0 cursor-pointer'])}}
+                <input class="btn btn-sm btn-primary ml-50 mb-50 mb-sm-0 cursor-pointer" name="img" type="file">
                 </div>
               </div>
             </div>
@@ -139,7 +139,7 @@
               <input type="reset" class="btn btn-outline-danger" value="Cancel">
             </div>
           </div>
-        {!! Form::close() !!}
+        </form>
       </div>
     </div>
     {{-- add new sidebar ends --}}

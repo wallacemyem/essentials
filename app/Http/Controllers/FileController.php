@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Str;
 use App\Http\Controllers\JoshController;
 use App\File;
 use App\Helpers\Thumbnail;
@@ -29,7 +30,7 @@ class FileController extends JoshController {
 
         $file_temp = $request->file('file');
         $extension       = $file_temp->getClientOriginalExtension() ?: 'png';
-        $safeName        = str_random(10).'.'.$extension;
+        $safeName        = Str::random(10).'.'.$extension;
 
         $fileItem = new File();
         $fileItem->filename = $safeName;
@@ -56,7 +57,7 @@ class FileController extends JoshController {
 
         $file_temp = $request->file('file');
         $extension  = $file_temp->getClientOriginalExtension() ?: 'png';
-        $safeName        = str_random(10).'.'.$extension;
+        $safeName        = Str::random(10).'.'.$extension;
 
         $fileItem = new File();
         $fileItem->filename = $safeName;
